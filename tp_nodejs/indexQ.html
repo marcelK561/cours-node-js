@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz</title>
+</head>
+<body>
+
+<p id="question"></p>
+<input id="reponse" placeholder="Votre réponse">
+<button id="btn">Valider</button>
+<p id="message"></p>
+<p id="score"></p>
+
+<script>
+const quiz = [
+    { question: "Quelle est la capitale du Cameroun ?", reponse: "yaounde" },
+    { question: "Combien font 2 + 2 ?", reponse: "4" },
+    { question: "Quel langage s'exécute dans un navigateur ?", reponse: "javascript" }
+];
+
+let index = 0, score = 0;
+
+function afficher() {
+    if (index < quiz.length) {
+        document.getElementById("question").textContent = quiz[index].question;
+        document.getElementById("reponse").value = "";
+        document.getElementById("message").textContent = "";
+    } else {
+        document.getElementById("question").textContent = "Quiz terminé";
+        document.getElementById("score").textContent = `Score : ${score} / ${quiz.length}`;
+        document.getElementById("btn").disabled = true;
+    }
+}
+
+document.getElementById("btn").addEventListener("click", () => {
+    const saisie = document.getElementById("reponse").value.trim().toLowerCase();
+    document.getElementById("message").textContent =
+        saisie === quiz[index].reponse.toLowerCase() ? "Bonne réponse" : "Mauvaise réponse";
+    if (saisie === quiz[index].reponse.toLowerCase()) score++;
+    index++;
+    afficher();
+});
+
+afficher();
+</script>
+
+</body>
+</html>
