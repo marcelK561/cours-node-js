@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+</head>
+<body>
+    <p>Heure de connexion : <%= heureconnectee %></p>
+    <h1>Bienvenue sur mon site</h1>
+    <% const nom = 'marcel KAMDEM' %>
+   <%- include ('./composant/nav') %>
+    
+    <main>
+        <h1> <%= nom %> </h1>
+        <h2>Page d'accueil</h2>
+        <p>Ceci est la page principale de mon site web.</p>
+        <p>Vous pouvez naviguer vers les autres pages en utilisant les liens ci-dessus.</p>
+    </main>
+    <section>
+        <h2>liste des notes</h2>
+        <ul>
+            <% for(i = 0; i < notes.length; i++) { %>
+                <li><strong><%= notes[i].titre + ' : ' + notes[i].description %></strong></li>
+            <% } %>
+        </ul>
+    </section>
+    
+   <%- include ('./composant/footer') %>
+</body>
+</html>
